@@ -30,7 +30,7 @@ steps:
       working_directory: <<parameters.pkg_json_dir>>
       command: <<include(scripts/check-lockfile.sh)>>
   - core/ensure_pkg_manager:
-      ref: <<parameters.pkg_manager>>
+      pkg_manager: <<parameters.pkg_manager>>
   - run:
       name: Scan dependencies <<^parameters.scan_command>>prod<</parameters.scan_command>>
       working_directory: <<parameters.pkg_json_dir>>
