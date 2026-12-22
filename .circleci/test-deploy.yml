@@ -45,11 +45,11 @@ jobs:
       image: ubuntu-2404:current
     steps:
       - security/install_semgrep:
-          version: v1.121.0
+          version: v1.187.0
       - run:
           name: Validate installation
           command: |
-            if ! semgrep --version | grep -q "1.121.0"; then
+            if ! semgrep --version | grep -q "1.187.0"; then
               echo "Failed to install chosen semgrep version"
               exit 1
             fi
@@ -69,11 +69,11 @@ jobs:
     executor: core/node
     steps:
       - security/install_trivy:
-          version: v0.59.1
+          version: v0.77.0
       - run:
           name: Validate installation
           command: |
-            if ! trivy --version | grep -q "0.59.1"; then
+            if ! trivy --version | grep -q "0.77.0"; then
               echo "Failed to install chosen trivy version"
               exit 1
             fi
@@ -128,6 +128,8 @@ jobs:
       - security/assess_image:
           image: ${IMAGE_TO_USE}
           severity: critical
+          # Debian base image ships vulnerabilities with no available fix
+          ignore_fix_status: not-fixed,wont-fix
       - run:
           name: Check vulnerability report
           command: |
